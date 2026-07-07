@@ -91,15 +91,11 @@ flowchart LR
 - **反面範例**：「禁止『很有啟發』『值得一看』等泛泛語句」——負面清單比正面描述更能約束輸出
 - 設計時參考的方法論：3S 策展框架、Zettelkasten、Bloom's Taxonomy、AI evaluation rubric 設計原則
 
-### 4.2 可重複使用的 Skill
-
-同樣的「內容→結構化整理→Notion」模式，抽象成 Claude Code 的 SKILL.md（曼報電子報自動整理）：一個指令觸發四步驟流程（Gmail 取信→生成六區塊整理→建 Notion 頁→建草稿回信），全程免互動。Skill 的價值在**可複現性**——流程知識寫在文件裡，不在某次對話的上下文裡。
-
-### 4.3 專案工作區的 context 結構
+### 4.2 專案工作區的 context 結構
 
 每個專案有 `CLAUDE.md`（入口指令）＋`.agent/` 資料夾（`plan.md` 交接筆記、`decisions.md` 決策紀錄、`overview.md`），任何一個新的 AI session 進來，先讀這些檔案就能接手——本次改版任務正是由兩個月前留下的交接筆記無縫接續的。
 
-### 4.4 Prompt 迭代的教訓（實例）
+### 4.3 Prompt 迭代的教訓（實例）
 
 敘事式改版首測時，模型在某一節輸出了編號清單，違反「禁止條列符號」指令——因為模型把指令窄化理解成「只禁『-』符號」。修正方式不是加重語氣，而是**列舉具體形式＋給正面替代寫法**：「禁止任何條列格式，包含『-』與『1. 2. 3.』編號清單；天生是清單的內容用『第一…；第二…』行文帶出」。第二輪驗證即通過。
 
@@ -115,7 +111,7 @@ flowchart LR
 | v1.1 | 05-06 | 發現輸出語言飄移＋評分趨中 → 指定繁中、加「不要打安全分數」、強化反面範例 |
 | v1.2 | 05-06 | 補齊 prompt 與準則檔的落差（非中英文內容處理、長度上限） |
 | v1.3 | 05-08 | 新增頁面內文筆記規範（篇幅對應、細節取捨、六個月記憶錨點原則） |
-| v1.4 | 05-19 | 筆記規範改為五區塊結構，對齊曼報 Skill 的整理框架 |
+| v1.4 | 05-19 | 筆記規範改為五區塊結構（導讀／摘要／思考題／擴充閱讀／資料來源） |
 
 ### 5.2 反饋自動化：feedback_loop.py
 
@@ -180,4 +176,3 @@ flowchart LR
 | [`artifacts/ab-test-verification.md`](artifacts/ab-test-verification.md) | 循環 2 驗證報告：prompt 修正後的重測輸出 |
 | [`artifacts/prompt-v1-snapshot.txt`](artifacts/prompt-v1-snapshot.txt) | 改版前的行動型卡片 prompt |
 | [`artifacts/analysis-criteria.md`](artifacts/analysis-criteria.md) | 文章分析準則 v1.4（含版本演進表） |
-| [`artifacts/skill-manny-newsletter.md`](artifacts/skill-manny-newsletter.md) | 曼報整理 SKILL.md（可複現的流程設計） |
